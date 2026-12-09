@@ -1,81 +1,73 @@
-"""
-Lab 10: The Priority Triage -- starter + verification (single file).
-
-Complete insert, _sift_up, _sift_down, and extract_min below. Do not
-modify anything below the "VERIFICATION SUITE" line.
-
-Run: python test_triage.py
-"""
+# Lab 10: The Priority Triage - starter + verification (single file).
+#
+# Complete insert, _sift_up, _sift_down, and extract_min below. Do not
+# modify anything below the "TESTS" line.
+#
+# Run: python test_triage.py
 
 import base64
 import hashlib
 import random
 import sys
-from typing import List
 
 ASSIGNMENT_ID = "LAB10"
 
 
 class MinHeap:
-    """A binary min-heap backed by a flat Python list. Lower priority number = more critical."""
+    # A binary min-heap backed by a flat Python list. Lower priority number = more critical.
 
-    def __init__(self) -> None:
-        self._data: List[float] = []
+    def __init__(self):
+        self._data = []
 
-    def __len__(self) -> int:
+    def __len__(self):
         return len(self._data)
 
-    def insert(self, value: float) -> None:
-        """Append `value`, then call _sift_up to restore the heap property."""
+    def insert(self, value):
+        # Append `value`, then call _sift_up to restore the heap property.
         # TODO
         raise NotImplementedError
 
-    def _sift_up(self, index: int) -> None:
-        """
-        Recursive. Perform at most one swap, then recurse toward the
-        correct resting position. Do not use a while loop.
-        """
+    def _sift_up(self, index):
+        # Recursive. Perform at most one swap, then recurse toward the
+        # correct resting position. Do not use a while loop.
         # TODO
         raise NotImplementedError
 
-    def _sift_down(self, index: int) -> None:
-        """
-        Recursive. Perform at most one swap, then recurse toward the
-        correct resting position. Do not use a while loop.
-        """
+    def _sift_down(self, index):
+        # Recursive. Perform at most one swap, then recurse toward the
+        # correct resting position. Do not use a while loop.
         # TODO
         raise NotImplementedError
 
-    def extract_min(self) -> float:
-        """
-        Remove and return the smallest (highest-priority) value.
-        Move the last element to the root and call _sift_down.
-        Correctly handle a heap with 0 or 1 elements.
-        """
+    def extract_min(self):
+        # Remove and return the smallest (highest-priority) value.
+        # Move the last element to the root and call _sift_down.
+        # Correctly handle a heap with 0 or 1 elements.
         # TODO
         raise NotImplementedError
 
 
-# ============================== VERIFICATION SUITE ==============================
-# Do not edit below this line.
+# ---------------------------------------------------------------
+# TESTS - don't change anything below this line
+# ---------------------------------------------------------------
 
 
-def get_student_id() -> str:
-    """Prompt for the student's USI username; baked into the Success Token
-    so a copied/shared token decodes to someone else's name, not yours."""
+def get_student_id():
+    # Prompt for the student's USI username; baked into the Success Token
+    # so a copied/shared token decodes to someone else's name, not yours.
     student_id = input("Enter your USI username (e.g. cwill): ").strip()
     while not student_id:
         student_id = input("Username cannot be blank. Enter your USI username: ").strip()
     return student_id
 
 
-def generate_token(assignment_id: str, student_id: str) -> str:
+def generate_token(assignment_id, student_id):
     digest = hashlib.sha256(f"CS311-{assignment_id}-{student_id}-VERIFIED".encode()).hexdigest()[:16]
     raw = f"CS311|{assignment_id}|{student_id}|PASS|{digest}"
     return base64.b64encode(raw.encode()).decode()
 
 
-def print_success_banner(assignment_id: str) -> None:
+def print_success_banner(assignment_id):
     student_id = get_student_id()
     token = generate_token(assignment_id, student_id)
     print("\n" + "=" * 60)
@@ -86,14 +78,14 @@ def print_success_banner(assignment_id: str) -> None:
     print("=" * 60 + "\n")
 
 
-def check(label: str, condition: bool, failures: list) -> None:
+def check(label, condition, failures):
     status = "PASS" if condition else "FAIL"
     print(f"  [{status}] {label}")
     if not condition:
         failures.append(label)
 
 
-def is_heap_property(data: List[float]) -> bool:
+def is_heap_property(data):
     for i in range(len(data)):
         left, right = 2 * i + 1, 2 * i + 2
         if left < len(data) and data[left] < data[i]:
@@ -103,8 +95,8 @@ def is_heap_property(data: List[float]) -> bool:
     return True
 
 
-def main() -> int:
-    failures: list = []
+def main():
+    failures = []
 
     print("Testing against the Part A, Q3 sequence: 5, 3, 8, 1, 9, 2...\n")
     heap = MinHeap()

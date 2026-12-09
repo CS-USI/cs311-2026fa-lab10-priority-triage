@@ -1,6 +1,6 @@
 # CS311 Lab 10 The Priority Triage
 
-**Instructor starter:** https://github.com/cwillpinto/cs311-lab10-priority-triage  
+**Instructor starter:** https://github.com/CS-USI/cs311-2026fa-lab10-priority-triage  
 **Due:** Wednesday, November 4, 2026 at 11:59 PM Central  
 **Task:** [Lab_10_The_Priority_Triage.md](Lab_10_The_Priority_Triage.md)
 
@@ -35,7 +35,7 @@ work to the instructor repository.
 For direct cloning, create an empty repository under your own account first:
 
 ```sh
-git clone https://github.com/cwillpinto/cs311-lab10-priority-triage
+git clone https://github.com/CS-USI/cs311-2026fa-lab10-priority-triage
 cd cs311-lab10-priority-triage
 git remote rename origin upstream
 git remote add origin <your-student-owned-repository-url>
